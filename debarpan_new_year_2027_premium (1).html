@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a17">
+<meta name="description" content="A little hope for a brand-new beginning — New Year 2027 by Debarpan Basuri.">
+<title>New Year 2027 — Debarpan Basuri</title>
+<style>
+:root{--night:#070a17;--gold:#f3d28b;--gold2:#c99b57;--muted:#b8bfd4;--line:rgba(255,255,255,.15);--glass:rgba(255,255,255,.065)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;overflow-x:hidden;color:#fff;background:radial-gradient(ellipse at 50% -15%,#30385f 0%,#141b36 37%,var(--night) 76%);font-family:Georgia,"Times New Roman",serif}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.36;background-image:radial-gradient(1px 1px at 12% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 78% 22%,#fff 99%,transparent),radial-gradient(2px 2px at 44% 67%,#fff 99%,transparent),radial-gradient(1px 1px at 90% 82%,#fff 99%,transparent),radial-gradient(1px 1px at 25% 88%,#fff 99%,transparent);background-size:230px 210px;animation:starDrift 45s linear infinite}
+@keyframes starDrift{to{background-position:230px 420px}}
+#universe{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.2;box-shadow:0 0 8px #fff;animation:twinkle var(--duration,3s) ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.12;transform:scale(.7)}to{opacity:.9;transform:scale(1.7)}}
+.shooting{position:absolute;width:110px;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff,rgba(243,210,139,0));transform:rotate(-32deg);animation:shoot 1.3s ease-out forwards;filter:drop-shadow(0 0 5px #fff)}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-32deg)}10%{opacity:1}100%{opacity:0;transform:translate(-260px,150px) rotate(-32deg)}}
+header{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,5vw,64px);font:11px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.brand{color:var(--gold);font-weight:700}.top-pill{border:1px solid var(--line);border-radius:99px;padding:9px 13px}
+main{position:relative;z-index:2;width:min(940px,92vw);margin:5vh auto 70px;text-align:center;perspective:1000px}
+.hero{opacity:0;transform:translateY(26px) scale(.985);animation:heroIn 1.2s cubic-bezier(.2,.75,.2,1) .15s forwards}
+@keyframes heroIn{to{opacity:1;transform:translateY(0) scale(1)}}
+.eyebrow{font:10px Arial,sans-serif;letter-spacing:.36em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(50px,10vw,108px);line-height:.94;font-weight:400;margin:22px 0 16px;letter-spacing:-.06em;text-shadow:0 0 35px rgba(243,210,139,.13)}
+h1 span{color:var(--gold);font-style:italic;display:inline-block;animation:titleGlow 4s ease-in-out infinite alternate}
+@keyframes titleGlow{to{text-shadow:0 0 28px rgba(243,210,139,.48),0 0 70px rgba(243,210,139,.16)}}
+.sub{font:14px/1.9 Arial,sans-serif;color:var(--muted);max-width:570px;margin:0 auto}
+.rule{width:76px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:30px auto}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;max-width:590px;margin:30px auto}
+.time{padding:19px 8px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(15px);border-radius:17px;box-shadow:inset 0 1px rgba(255,255,255,.06),0 15px 40px rgba(0,0,0,.12);animation:floatCard 5s ease-in-out infinite}
+.time:nth-child(2){animation-delay:.3s}.time:nth-child(3){animation-delay:.6s}.time:nth-child(4){animation-delay:.9s}
+@keyframes floatCard{50%{transform:translateY(-5px)}}
+.time strong{display:block;font:clamp(27px,5vw,43px) Arial,sans-serif;font-weight:300;color:var(--gold);font-variant-numeric:tabular-nums}
+.time small{display:block;margin-top:7px;font:9px Arial,sans-serif;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+.card{margin:30px auto 0;padding:clamp(23px,5vw,44px);border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.028));backdrop-filter:blur(18px);border-radius:25px;box-shadow:0 25px 90px rgba(0,0,0,.24);max-width:700px;opacity:0;transform:translateY(22px);animation:cardIn .9s ease forwards}
+.card:nth-of-type(1){animation-delay:.55s}.card:nth-of-type(2){animation-delay:.8s}
+@keyframes cardIn{to{opacity:1;transform:translateY(0)}}
+.card h2{font-size:clamp(25px,4vw,37px);font-weight:400;margin:10px 0 13px}
+.card p{font:14px/1.9 Arial,sans-serif;color:var(--muted);margin:0 auto;max-width:540px}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:25px}
+button{cursor:pointer;border:1px solid rgba(243,210,139,.6);background:linear-gradient(135deg,#f5dda2,#c99b57);color:#171522;border-radius:99px;padding:13px 20px;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;transition:transform .25s,filter .25s,box-shadow .25s}
+button:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 8px 28px rgba(243,210,139,.2)}
+button.secondary{background:rgba(255,255,255,.035);color:#fff;border-color:var(--line)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+input,textarea{width:100%;background:rgba(5,8,20,.48);border:1px solid var(--line);border-radius:12px;padding:14px;color:white;font:14px Arial,sans-serif;outline:none;margin-top:12px}
+textarea{min-height:105px;resize:vertical}input:focus,textarea:focus{border-color:var(--gold)}
+#messageOutput{margin-top:18px;padding:18px;border-radius:14px;background:rgba(243,210,139,.08);color:#f7e7c1;font-style:italic;display:none;white-space:pre-wrap}
+footer{position:relative;z-index:2;font:10px Arial,sans-serif;letter-spacing:.16em;color:#858da8;text-align:center;padding:20px}
+.lantern{position:fixed;bottom:-90px;width:27px;height:42px;border-radius:45% 45% 35% 35%;background:linear-gradient(#fff0b8,#e99b4f);box-shadow:0 0 28px 9px rgba(255,174,83,.32);opacity:0;pointer-events:none;z-index:4;animation:floatLantern 10s linear forwards}
+.lantern:before{content:"";position:absolute;inset:5px 5px 8px;border:1px solid rgba(255,255,255,.35);border-radius:50%}
+.lantern:after{content:"";position:absolute;bottom:-5px;left:11px;width:5px;height:9px;background:#e8a85f}
+@keyframes floatLantern{0%{transform:translateY(0) rotate(-5deg) scale(.8);opacity:0}10%{opacity:.95}55%{transform:translateY(-58vh) rotate(4deg) scale(1.08)}100%{transform:translateY(-125vh) rotate(9deg) scale(.9);opacity:0}}
+.spark{position:fixed;width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 13px 4px rgba(243,210,139,.65);pointer-events:none;z-index:6;animation:sparkBurst 2.2s ease-out forwards}
+@keyframes sparkBurst{0%{transform:translate(0,0) scale(.2);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+.music-control{position:fixed;right:18px;bottom:18px;z-index:10;border:1px solid rgba(243,210,139,.4);background:rgba(9,13,29,.82);color:var(--gold);backdrop-filter:blur(12px);padding:12px 15px}
+.music-control.playing{box-shadow:0 0 25px rgba(243,210,139,.17)}
+.music-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#8d94a8;margin-right:7px;vertical-align:middle}
+.music-control.playing .music-dot{background:#9ee0b0;box-shadow:0 0 8px #9ee0b0}
+@media(max-width:520px){header{font-size:9px}.countdown{gap:6px}.time{padding:14px 3px;border-radius:12px}.time small{font-size:8px}.card{border-radius:20px}.music-control{right:12px;bottom:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="universe" aria-hidden="true"></div>
+<header><div class="brand">DB · DIGITAL MOMENTS</div><div class="top-pill">A new chapter · 2027</div></header>
+<main>
+ <section class="hero">
+  <div class="eyebrow">A little hope for a brand-new beginning</div>
+  <h1>Welcome,<br><span>2027.</span></h1>
+  <p class="sub">A fresh page. A softer heart. A thousand little chances to make this year meaningful.</p>
+  <div class="rule"></div>
+  <div class="eyebrow">The countdown to a new beginning</div>
+  <section class="countdown" aria-label="Countdown">
+   <div class="time"><strong id="days">00</strong><small>Days</small></div>
+   <div class="time"><strong id="hours">00</strong><small>Hours</small></div>
+   <div class="time"><strong id="minutes">00</strong><small>Minutes</small></div>
+   <div class="time"><strong id="seconds">00</strong><small>Seconds</small></div>
+  </section>
+ </section>
+ <section class="card">
+  <div class="eyebrow">A note from</div><h2>Debarpan Basuri</h2>
+  <p>May the year ahead bring calm to your mind, courage to your steps, and beautiful reasons to keep believing. Leave room for new memories.</p>
+  <div class="actions"><button id="lanternBtn">Release a lantern ✦</button><button class="secondary" id="wishBtn">Make a wish</button></div>
+ </section>
+ <section class="card" id="wishCard">
+  <div class="eyebrow">Your own little corner</div><h2>Write a New Year wish</h2>
+  <p>Write a thought, a hope, or a message. It stays in this page until you refresh it.</p>
+  <input id="yourName" maxlength="40" placeholder="Your name (optional)" aria-label="Your name">
+  <textarea id="yourWish" maxlength="400" placeholder="In 2027, I hope..." aria-label="Your wish"></textarea>
+  <div class="actions"><button id="showWish">Save my wish</button><button class="secondary" id="shareBtn">Share this page</button></div>
+  <div id="messageOutput" role="status" aria-live="polite"></div>
+ </section>
+</main>
+<footer>MADE WITH HOPE · DEBARPAN BASURI · 2027</footer>
+<button class="music-control" id="musicBtn" type="button" aria-pressed="false"><span class="music-dot"></span><span id="musicLabel">Play ambience</span></button>
+<script>
+const universe=document.getElementById('universe');
+for(let i=0;i<95;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.setProperty('--duration',(2+Math.random()*4)+'s');s.style.animationDelay=(-Math.random()*5)+'s';universe.appendChild(s)}
+function shootingStar(){const s=document.createElement('i');s.className='shooting';s.style.left=(35+Math.random()*65)+'%';s.style.top=(5+Math.random()*55)+'%';universe.appendChild(s);setTimeout(()=>s.remove(),1500)}
+setInterval(shootingStar,4200);
+const target=new Date('2027-01-01T00:00:00');
+function updateCountdown(){
+ const diff=Math.max(0,target-Date.now()),d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,s=Math.floor(diff/1000)%60;
+ document.getElementById('days').textContent=String(d).padStart(2,'0');document.getElementById('hours').textContent=String(h).padStart(2,'0');document.getElementById('minutes').textContent=String(m).padStart(2,'0');document.getElementById('seconds').textContent=String(s).padStart(2,'0');
+ if(diff===0)document.querySelector('.hero .eyebrow').textContent='The new year is here — make it beautiful';
+}
+updateCountdown();setInterval(updateCountdown,1000);
+function burst(x,y){
+ for(let i=0;i<28;i++){const p=document.createElement('i');p.className='spark';p.style.left=x+'px';p.style.top=y+'px';const a=Math.PI*2*i/28,dist=45+Math.random()*95;p.style.setProperty('--dx',Math.cos(a)*dist+'px');p.style.setProperty('--dy',Math.sin(a)*dist+'px');document.body.appendChild(p);setTimeout(()=>p.remove(),2300)}
+}
+function releaseLantern(){
+ const el=document.createElement('div');el.className='lantern';el.style.left=(8+Math.random()*84)+'%';el.style.animationDuration=(8+Math.random()*4)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),13000);
+ burst(window.innerWidth/2,window.innerHeight*.68);
+}
+document.getElementById('lanternBtn').addEventListener('click',releaseLantern);
+document.getElementById('wishBtn').addEventListener('click',()=>document.getElementById('wishCard').scrollIntoView({behavior:'smooth'}));
+document.getElementById('showWish').addEventListener('click',()=>{
+ const name=document.getElementById('yourName').value.trim(),wish=document.getElementById('yourWish').value.trim(),out=document.getElementById('messageOutput');
+ out.style.display='block';out.textContent=wish?((name?name+' — ':'')+wish):'Write a little wish first ✨';
+ if(wish)burst(window.innerWidth/2,window.innerHeight*.72);
+});
+document.getElementById('shareBtn').addEventListener('click',async()=>{
+ const out=document.getElementById('messageOutput');
+ try{if(navigator.share){await navigator.share({title:'New Year 2027 — Debarpan Basuri',text:'A little hope for a brand-new beginning.',url:location.href})}
+ else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(location.href);out.style.display='block';out.textContent='Page link copied. Send it to your friends!'}
+ else{out.style.display='block';out.textContent='Copy this page address from your browser and share it.'}}
+ catch(e){out.style.display='block';out.textContent='You can copy this page address and share it.'}
+});
+// Original, synthesized ambient music: generated in-browser; no external song or audio file.
+let audioCtx=null,master=null,musicTimer=null,musicStep=0;
+const notes=[ [196,246.94,293.66],[174.61,220,261.63],[146.83,196,246.94],[164.81,207.65,246.94] ];
+function playSoftNote(freq,start,duration,volume,type='sine'){
+ const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=type;osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(volume,start+.8);gain.gain.setTargetAtTime(.0001,start+duration*.55,.8);osc.connect(gain);gain.connect(master);osc.start(start);osc.stop(start+duration);
+}
+function musicLoop(){
+ if(!audioCtx||audioCtx.state!=='running')return;
+ const now=audioCtx.currentTime, chord=notes[Math.floor(musicStep/4)%notes.length],note=chord[musicStep%3];
+ playSoftNote(chord[0]/2,now,5.8,.018,'triangle');
+ playSoftNote(chord[1],now+.15,4.8,.012,'sine');
+ playSoftNote(note*2,now+.45,2.6,.009,'sine');
+ if(musicStep%2===0)playSoftNote(chord[2]*2,now+1.2,2.4,.006,'sine');
+ musicStep++;
+}
+async function toggleMusic(){
+ const btn=document.getElementById('musicBtn'),label=document.getElementById('musicLabel');
+ if(musicTimer){clearInterval(musicTimer);musicTimer=null;if(master)master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.25);btn.classList.remove('playing');btn.setAttribute('aria-pressed','false');label.textContent='Play ambience';return}
+ try{
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass){label.textContent='Audio unavailable';return}
+  if(!audioCtx){audioCtx=new AudioContextClass();master=audioCtx.createGain();master.gain.value=.0001;master.connect(audioCtx.destination)}
+  await audioCtx.resume();master.gain.setTargetAtTime(.65,audioCtx.currentTime,1.2);musicStep=0;musicLoop();musicTimer=setInterval(musicLoop,2800);
+  btn.classList.add('playing');btn.setAttribute('aria-pressed','true');label.textContent='Pause ambience';
+ }catch(e){label.textContent='Tap to retry music'}
+}
+document.getElementById('musicBtn').addEventListener('click',toggleMusic);
+</script>
+</body>
+</html>
