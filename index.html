@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,114 +6,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090713">
 <title>A Little Magic | Debarpan Basuri 2027</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#090713;color:white;
- font-family:Georgia,serif;overflow-x:hidden;
-}
-.page{
- display:none;min-height:100vh;width:100%;
- padding:35px 20px 45px;
- align-items:center;justify-content:center;
- flex-direction:column;text-align:center;
- background:radial-gradient(ellipse at center,#35132e,#090713 75%);
- position:relative;overflow:hidden;
-}
+body{margin:0;background:#090713;color:white;font-family:Georgia,serif;overflow-x:hidden}
+.page{display:none;min-height:100vh;width:100%;padding:35px 20px 45px;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:radial-gradient(ellipse at center,#35132e,#090713 75%);position:relative;overflow:hidden}
 .page.active{display:flex;animation:appear 1s ease}
-@keyframes appear{
- from{opacity:0;transform:translateY(15px)}
- to{opacity:1;transform:translateY(0)}
-}
-h1{
- color:#f8d69c;font-size:clamp(34px,9vw,48px);
- text-shadow:0 0 25px #e4a7d5;
-}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+h1{color:#f8d69c;font-size:clamp(34px,9vw,48px);text-shadow:0 0 25px #e4a7d5}
 h2{color:#f6b8da}
 p{color:#ddc5dc;line-height:1.8;font-size:15px}
-.sub{
- letter-spacing:4px;font-size:11px;
- color:#e5b8d2;text-transform:uppercase;
-}
-button{
- border:1px solid #e8bf82;border-radius:35px;
- padding:14px 25px;
- background:linear-gradient(120deg,#a82c72,#5b255e);
- color:white;font-size:13px;letter-spacing:1px;
- margin:10px 5px;cursor:pointer;
- box-shadow:0 0 20px #c54e8850;
-}
+.sub{letter-spacing:4px;font-size:11px;color:#e5b8d2;text-transform:uppercase}
+button{border:1px solid #e8bf82;border-radius:35px;padding:14px 25px;background:linear-gradient(120deg,#a82c72,#5b255e);color:white;font-size:13px;letter-spacing:1px;margin:10px 5px;cursor:pointer;box-shadow:0 0 20px #c54e8850}
 button:active{transform:scale(.96)}
-.line{
- width:55px;height:2px;background:#e9c17d;
- margin:15px auto;
-}
-#heartCanvas{
- width:min(95vw,390px);height:340px;
- touch-action:none;
-}
+.line{width:55px;height:2px;background:#e9c17d;margin:15px auto}
+#heartCanvas{width:min(95vw,390px);height:340px;touch-action:none}
 #progress{color:#f7c1dd;font-size:13px}
-.lantern{
- font-size:100px;cursor:pointer;
- filter:drop-shadow(0 0 25px #ffb7dd);
- animation:float 2s infinite ease-in-out;
-}
-@keyframes float{
- 50%{transform:translateY(-22px)}
-}
+.lantern{font-size:100px;cursor:pointer;filter:drop-shadow(0 0 25px #ffb7dd);animation:float 2s infinite ease-in-out}
+@keyframes float{50%{transform:translateY(-22px)}}
 .fly{animation:fly 2.3s forwards!important}
-@keyframes fly{
- to{transform:translateY(-120vh) scale(.2);opacity:0}
-}
-.secret{
- border:1px solid #b88bba;
- padding:20px;border-radius:20px;
- background:#ffffff0b;
- box-shadow:0 0 35px #bd4b8b30;
-}
-.musicbox{
- width:100%;max-width:350px;
- border:1px solid #d5a6c5;
- padding:20px;border-radius:18px;
- background:#ffffff0a;margin:18px auto;
-}
+@keyframes fly{to{transform:translateY(-120vh) scale(.2);opacity:0}}
+.musicbox{width:100%;max-width:350px;border:1px solid #d5a6c5;padding:20px;border-radius:18px;background:#ffffff0a;margin:18px auto}
 .musicbox iframe{width:100%;height:190px;border:0;border-radius:10px}
-textarea{
- width:100%;height:90px;padding:14px;
- background:#171020;color:white;
- border:1px solid #a97a9b;border-radius:12px;
- font-family:Arial;font-size:15px;resize:vertical;
-}
+textarea{width:100%;height:90px;padding:14px;background:#171020;color:white;border:1px solid #a97a9b;border-radius:12px;font-family:Arial;font-size:15px;resize:vertical}
 .replybox{width:100%;max-width:350px;margin:15px auto}
 #replyResult{color:#f4c4dc;margin-top:12px}
 footer{font-size:11px;color:#ad8da9;margin-top:25px}
 #sparkles{position:fixed;inset:0;pointer-events:none;z-index:4}
-
-/* NEW PAGE 3: AUTOMATIC LOVE SLIDESHOW */
 #page3{gap:10px}
-.love-stage{
- width:min(88vw,360px);height:390px;position:relative;
- overflow:hidden;border:1px solid #d9a7c7;border-radius:24px;
- background:linear-gradient(160deg,#28112e,#100b20);
- box-shadow:0 0 35px #d64e9b35;
-}
-.love-slide{
- position:absolute;inset:0;display:flex;flex-direction:column;
- align-items:center;justify-content:center;gap:12px;padding:20px;
- opacity:0;transform:translateX(35px) scale(.97);
- transition:opacity 1s ease,transform 1s ease;
-}
+.love-stage{width:min(88vw,360px);height:390px;position:relative;overflow:hidden;border:1px solid #d9a7c7;border-radius:24px;background:linear-gradient(160deg,#28112e,#100b20);box-shadow:0 0 35px #d64e9b35}
+.love-slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;opacity:0;transform:translateX(35px) scale(.97);transition:opacity 1s ease,transform 1s ease}
 .love-slide.show{opacity:1;transform:translateX(0) scale(1)}
-.love-art{
- width:100%;height:255px;display:flex;align-items:center;
- justify-content:center;position:relative;overflow:hidden;
- border-radius:18px;
- background:radial-gradient(ellipse at 50% 65%,#77345d,#21112f 65%,#100b20);
-}
+.love-art{width:100%;height:255px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at 50% 65%,#77345d,#21112f 65%,#100b20)}
 .love-art .big{font-size:94px;filter:drop-shadow(0 0 18px #ff9dcc)}
 .love-art .small-heart{position:absolute;font-size:26px;animation:heartDrift 3s ease-in-out infinite}
-.love-art .h1{left:15%;top:18%}.love-art .h2{right:14%;top:28%;animation-delay:1s}
+.love-art .h1{left:15%;top:18%}
+.love-art .h2{right:14%;top:28%;animation-delay:1s}
 @keyframes heartDrift{50%{transform:translateY(-18px) rotate(12deg);opacity:.65}}
 .love-caption{font-size:14px;letter-spacing:1px;color:#f5c6df}
 .love-dots{display:flex;gap:7px;justify-content:center}
@@ -125,104 +53,83 @@ footer{font-size:11px;color:#ad8da9;margin-top:25px}
 .boat-art .water{position:absolute;bottom:13px;color:#e9b6d5;letter-spacing:9px}
 .flower-art{background:radial-gradient(ellipse,#74365c,#24112e 70%)}
 .stars-art{background:radial-gradient(ellipse at center,#5c2c62,#140d25 72%)}
+.whatsapp-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;text-decoration:none;border:1px solid #4ade80;border-radius:35px;padding:14px 18px;background:linear-gradient(120deg,#166534,#14532d);color:white;font-size:13px;letter-spacing:1px;margin:12px 0;box-shadow:0 0 20px #22c55e35}
+.whatsapp-btn:active{transform:scale(.96)}
 </style>
 </head>
-
 <body>
-
 <canvas id="sparkles"></canvas>
 
-<!-- PAGE 1: HEART GAME (UNCHANGED) -->
+<!-- PAGE 1 -->
 <section class="page active" id="page1">
 <div class="sub">A LITTLE MAGIC IS WAITING</div>
 <h1>Create the Heart ❤️</h1>
-<p>
-Move your finger over the glowing dots<br>
-and complete the heart to unlock the magic.
-</p>
-
+<p>Move your finger over the glowing dots<br>and complete the heart to unlock the magic.</p>
 <canvas id="heartCanvas" width="390" height="340"></canvas>
 <div id="progress">0% completed</div>
 <p style="font-size:12px">Follow the glowing dots in order ✨</p>
 <button onclick="resetHeart()">↻ START AGAIN</button>
 </section>
 
-<!-- PAGE 2: LANTERN (UNCHANGED) -->
+<!-- PAGE 2 -->
 <section class="page" id="page2">
 <div class="sub">YOUR WISH IS WAITING</div>
 <h1>A Little Magic...</h1>
-<p>
-A little light, a thousand dreams.<br>
-Touch the lantern and let it fly.
-</p>
+<p>A little light, a thousand dreams.<br>Touch the lantern and let it fly.</p>
 <div class="lantern" id="lantern" onclick="launch()">🏮</div>
 <h2 id="lanternText">Tap the lantern ✨</h2>
 <p>Let your wishes reach the stars.</p>
 </section>
 
-<!-- PAGE 3: AUTOMATIC LOVE SLIDESHOW -->
+<!-- PAGE 3 -->
 <section class="page" id="page3">
 <div class="sub">A LITTLE MOMENT FOR THE HEART</div>
 <h1>Little Love Story 💗</h1>
 <p>Some moments are best felt, not explained.</p>
 <div class="love-stage">
-  <div class="love-slide show">
-    <div class="love-art boat-art">
-      <span class="moon">🌙</span>
-      <span class="big">🛶</span>
-      <span class="water">﹏ ﹏ ﹏</span>
-      <span class="small-heart h1">💗</span><span class="small-heart h2">♡</span>
-    </div>
-    <div class="love-caption">A quiet ride beneath the stars</div>
-  </div>
-  <div class="love-slide">
-    <div class="love-art">
-      <span class="big">💑</span>
-      <span class="small-heart h1">💞</span><span class="small-heart h2">♡</span>
-    </div>
-    <div class="love-caption">Two hearts, one beautiful moment</div>
-  </div>
-  <div class="love-slide">
-    <div class="love-art flower-art">
-      <span class="big">🌹</span>
-      <span class="small-heart h1">💗</span><span class="small-heart h2">✨</span>
-    </div>
-    <div class="love-caption">A little flower, a little happiness</div>
-  </div>
-  <div class="love-slide">
-    <div class="love-art stars-art">
-      <span class="big">💖</span>
-      <span class="small-heart h1">✨</span><span class="small-heart h2">💫</span>
-    </div>
-    <div class="love-caption">A wish written among the stars</div>
-  </div>
+<div class="love-slide show">
+<div class="love-art boat-art">
+<span class="moon">🌙</span><span class="big">🛶</span><span class="water">﹏ ﹏ ﹏</span>
+<span class="small-heart h1">💗</span><span class="small-heart h2">♡</span>
+</div>
+<div class="love-caption">A quiet ride beneath the stars</div>
+</div>
+<div class="love-slide">
+<div class="love-art"><span class="big">💑</span><span class="small-heart h1">💞</span><span class="small-heart h2">♡</span></div>
+<div class="love-caption">Two hearts, one beautiful moment</div>
+</div>
+<div class="love-slide">
+<div class="love-art flower-art"><span class="big">🌹</span><span class="small-heart h1">💗</span><span class="small-heart h2">✨</span></div>
+<div class="love-caption">A little flower, a little happiness</div>
+</div>
+<div class="love-slide">
+<div class="love-art stars-art"><span class="big">💖</span><span class="small-heart h1">✨</span><span class="small-heart h2">💫</span></div>
+<div class="love-caption">A wish written among the stars</div>
+</div>
 </div>
 <div class="love-dots"><span class="on"></span><span></span><span></span><span></span></div>
 <p style="font-size:12px">A little magic, moving on its own ✨</p>
 </section>
 
-<!-- PAGE 4: MAIN WISH (ORIGINAL PAGE, ONLY RENumbered) -->
+<!-- PAGE 4 -->
 <section class="page" id="page4">
 <div class="sub">A NEW CHAPTER BEGINS</div>
 <h1>Happy New Year<br>2027 ✨</h1>
-
-<div style="font-size:65px;filter:drop-shadow(0 0 20px pink)">
-💗
-</div>
-
+<div style="font-size:65px;filter:drop-shadow(0 0 20px pink)">💗</div>
 <div class="line"></div>
+<h2>In 2027 I hope</h2>
 
-<h2>Dear You,</h2>
-<p>
-May this new year bring you happiness,<br>
-beautiful memories and countless smiles.<br>
-May every dream find its way to reality.<br>
-Here's to new beginnings and special moments.
-</p>
+<div style="white-space:pre-line;color:#ddc5dc;line-height:1.8;font-size:15px;max-width:520px;margin:0 auto;">
+New year khub valo katbe tomar ....ami tomake nijer kore pete chai ....sudhu chai tumi jeno amar amar ar amar e thakbe sara jibon ...tumi jano ami tomai koto ta valo basi ...tumi amar "GOD" amar "GOOD GIRL" 🩷. Tomai ami amar nijer korte chai ........and Happy New year my Good Girl 💘🌹. Khub valo thakbe sustho thako .....khusi thako,nijer lokho er dikhe anondo er sathe agiye jio ....tumi jodi chio tahole ami tomar pase Thak te chai sara jibon ....khub khushi thako valo thako ....ar tomar hasi ta jeno sob somoy thake ☺️🩷.
 
-<div style="color:#e8c58d">
-✨ With warm wishes ✨
+My last wish......!  
+
+                   I LOVE YOU 🩷
+
+Ami tomai khub valo basi ....tumi ki amar hobe 🙃 !!
 </div>
+
+<div style="color:#e8c58d;margin-top:20px">✨ With warm wishes ✨</div>
 <p>— Debarpan Basuri</p>
 
 <!-- KESARIYA MUSIC -->
@@ -235,6 +142,16 @@ Here's to new beginnings and special moments.
 </div>
 </div>
 
+<!-- WHATSAPP -->
+<div class="replybox">
+<h2>Send a Message 💌</h2>
+<p>You can send your message on WhatsApp.</p>
+<a class="whatsapp-btn" href="https://wa.me/919832334452?text=Happy%20New%20Year%202027%20%F0%9F%A9%B7" target="_blank" rel="noopener noreferrer">
+<span style="font-size:20px">☘</span> CHAT ON WHATSAPP
+</a>
+<p style="font-size:12px">+91 9832334452</p>
+</div>
+
 <!-- REPLY -->
 <div class="replybox">
 <h2>Leave a Reply 💌</h2>
@@ -244,216 +161,154 @@ Here's to new beginnings and special moments.
 <div id="replyResult"></div>
 </div>
 
-<footer>
-MADE WITH LOVE<br>
-DEBARPAN BASURI • 2027
-</footer>
+<footer>MADE WITH LOVE<br>DEBARPAN BASURI • 2027</footer>
 </section>
 
 <script>
-
 // MAGICAL BACKGROUND PARTICLES
 const sc=document.getElementById('sparkles');
 const sx=sc.getContext('2d');
 let particles=[];
-
-function resize(){
- sc.width=innerWidth;
- sc.height=innerHeight;
-}
+function resize(){sc.width=innerWidth;sc.height=innerHeight}
 resize();
 window.addEventListener('resize',resize);
-
 for(let i=0;i<75;i++){
- particles.push({
- x:Math.random()*innerWidth,
- y:Math.random()*innerHeight,
- r:Math.random()*2+0.5,
- speed:Math.random()*0.5+0.15,
- alpha:Math.random()
- });
+particles.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+0.5,speed:Math.random()*0.5+0.15,alpha:Math.random()});
 }
-
 function sparkle(){
- sx.clearRect(0,0,sc.width,sc.height);
- particles.forEach(p=>{
- p.y-=p.speed;
- p.alpha+=0.025;
- if(p.y<0)p.y=sc.height;
- sx.beginPath();
- sx.arc(p.x,p.y,p.r,0,Math.PI*2);
- sx.fillStyle=`rgba(255,205,225,${0.3+Math.abs(Math.sin(p.alpha))*0.7})`;
- sx.shadowBlur=12;
- sx.shadowColor='#ff82c7';
- sx.fill();
- });
- sx.shadowBlur=0;
- requestAnimationFrame(sparkle);
+sx.clearRect(0,0,sc.width,sc.height);
+particles.forEach(p=>{
+p.y-=p.speed;p.alpha+=0.025;
+if(p.y<0)p.y=sc.height;
+sx.beginPath();sx.arc(p.x,p.y,p.r,0,Math.PI*2);
+sx.fillStyle=`rgba(255,205,225,${0.3+Math.abs(Math.sin(p.alpha))*0.7})`;
+sx.shadowBlur=12;sx.shadowColor='#ff82c7';sx.fill();
+});
+sx.shadowBlur=0;
+requestAnimationFrame(sparkle);
 }
 sparkle();
 
 // PAGE CONTROL
 function showPage(n){
- document.querySelectorAll('.page').forEach(p=>{
- p.classList.remove('active');
- });
- document.getElementById('page'+n).classList.add('active');
- window.scrollTo(0,0);
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('page'+n).classList.add('active');
+window.scrollTo(0,0);
 }
 
-// HEART DOT GAME (UNCHANGED)
+// HEART DOT GAME
 const canvas=document.getElementById('heartCanvas');
 const c=canvas.getContext('2d');
 let dots=[],current=0,drawing=false,last=null;
 const total=44;
-
 function makeDots(){
- dots=[];
- for(let i=0;i<total;i++){
- let t=(i/total)*Math.PI*2;
- dots.push({
- x:195+16*Math.pow(Math.sin(t),3)*8.5,
- y:165-(13*Math.cos(t)-5*Math.cos(2*t)
- -2*Math.cos(3*t)-Math.cos(4*t))*8.5
- });
- }
+dots=[];
+for(let i=0;i<total;i++){
+let t=(i/total)*Math.PI*2;
+dots.push({
+x:195+16*Math.pow(Math.sin(t),3)*8.5,
+y:165-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*8.5
+});
+}
 }
 makeDots();
-
 function drawHeart(){
- c.clearRect(0,0,390,340);
-
- dots.forEach((d,i)=>{
- c.beginPath();
- c.arc(d.x,d.y,i<current?5:3.5,0,Math.PI*2);
- c.fillStyle=i<current?'#fff':'#ff9ed2';
- c.shadowBlur=i<current?18:9;
- c.shadowColor='#ff52b3';
- c.fill();
- });
-
- if(last){
- c.beginPath();
- c.arc(last.x,last.y,4,0,Math.PI*2);
- c.fillStyle='#fff';
- c.fill();
- }
- c.shadowBlur=0;
+c.clearRect(0,0,390,340);
+dots.forEach((d,i)=>{
+c.beginPath();c.arc(d.x,d.y,i<current?5:3.5,0,Math.PI*2);
+c.fillStyle=i<current?'#fff':'#ff9ed2';
+c.shadowBlur=i<current?18:9;c.shadowColor='#ff52b3';c.fill();
+});
+if(last){
+c.beginPath();c.arc(last.x,last.y,4,0,Math.PI*2);
+c.fillStyle='#fff';c.fill();
+}
+c.shadowBlur=0;
 }
 drawHeart();
-
 function pos(e){
- const r=canvas.getBoundingClientRect();
- return{
- x:(e.clientX-r.left)*390/r.width,
- y:(e.clientY-r.top)*340/r.height
- };
+const r=canvas.getBoundingClientRect();
+return{x:(e.clientX-r.left)*390/r.width,y:(e.clientY-r.top)*340/r.height};
 }
-
 canvas.addEventListener('pointerdown',e=>{
- e.preventDefault();
- drawing=true;
- canvas.setPointerCapture(e.pointerId);
- check(pos(e));
+e.preventDefault();drawing=true;canvas.setPointerCapture(e.pointerId);check(pos(e));
 });
-
 canvas.addEventListener('pointermove',e=>{
- if(!drawing)return;
- e.preventDefault();
- check(pos(e));
+if(!drawing)return;e.preventDefault();check(pos(e));
 });
-
 canvas.addEventListener('pointerup',()=>drawing=false);
 canvas.addEventListener('pointercancel',()=>drawing=false);
-
 function check(p){
- last=p;
- const d=dots[current];
-
- if(d&&Math.hypot(p.x-d.x,p.y-d.y)<24){
- current++;
- document.getElementById('progress').innerText=
- Math.round(current/total*100)+'% completed';
- }
-
- drawHeart();
-
- if(current>=total){
- drawing=false;
- document.getElementById('progress').innerText=
- 'Heart completed! ❤️';
- setTimeout(()=>showPage(2),1100);
- }
+last=p;const d=dots[current];
+if(d&&Math.hypot(p.x-d.x,p.y-d.y)<24){
+current++;
+document.getElementById('progress').innerText=Math.round(current/total*100)+'% completed';
 }
-
+drawHeart();
+if(current>=total){
+drawing=false;
+document.getElementById('progress').innerText='Heart completed! ❤️';
+setTimeout(()=>showPage(2),1100);
+}
+}
 function resetHeart(){
- current=0;last=null;
- document.getElementById('progress').innerText='0% completed';
- drawHeart();
+current=0;last=null;
+document.getElementById('progress').innerText='0% completed';
+drawHeart();
 }
 
 // LANTERN FLIGHT
 let launched=false;
-
 function launch(){
- if(launched)return;
- launched=true;
-
- const l=document.getElementById('lantern');
- l.classList.add('fly');
-
- document.getElementById('lanternText').innerText=
- 'Your wishes are flying to the stars...';
-
- setTimeout(()=>{
-   showPage(3);
-   startLoveSlideshow();
- },2300);
+if(launched)return;
+launched=true;
+const l=document.getElementById('lantern');
+l.classList.add('fly');
+document.getElementById('lanternText').innerText='Your wishes are flying to the stars...';
+setTimeout(()=>{
+showPage(3);
+startLoveSlideshow();
+},2300);
 }
 
 // AUTOMATIC LOVE SLIDESHOW
 let loveTimer=null;
 function startLoveSlideshow(){
- const slides=[...document.querySelectorAll('.love-slide')];
- const dots=[...document.querySelectorAll('.love-dots span')];
- let index=0;
- slides.forEach((s,i)=>s.classList.toggle('show',i===0));
- dots.forEach((d,i)=>d.classList.toggle('on',i===0));
- if(loveTimer)clearInterval(loveTimer);
- loveTimer=setInterval(()=>{
-   slides[index].classList.remove('show');
-   index++;
-   if(index>=slides.length){
-     clearInterval(loveTimer);
-     loveTimer=null;
-     setTimeout(()=>showPage(4),900);
-     return;
-   }
-   slides[index].classList.add('show');
-   dots.forEach((d,i)=>d.classList.toggle('on',i===index));
- },2600);
+const slides=[...document.querySelectorAll('.love-slide')];
+const dots=[...document.querySelectorAll('.love-dots span')];
+let index=0;
+slides.forEach((s,i)=>s.classList.toggle('show',i===0));
+dots.forEach((d,i)=>d.classList.toggle('on',i===0));
+if(loveTimer)clearInterval(loveTimer);
+loveTimer=setInterval(()=>{
+slides[index].classList.remove('show');
+index++;
+if(index>=slides.length){
+clearInterval(loveTimer);
+loveTimer=null;
+setTimeout(()=>showPage(4),900);
+return;
+}
+slides[index].classList.add('show');
+dots.forEach((d,i)=>d.classList.toggle('on',i===index));
+},2600);
 }
 
 // KESARIYA MUSIC PLAYER
 function playMusic(){
- document.getElementById('musicPlayer').innerHTML=
- '<iframe src="https://www.youtube-nocookie.com/embed/BddP6PYo2gs?autoplay=1&playsinline=1" title="Kesariya" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+document.getElementById('musicPlayer').innerHTML=
+'<iframe src="https://www.youtube-nocookie.com/embed/BddP6PYo2gs?autoplay=1&playsinline=1" title="Kesariya" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
 }
 
 // REPLY
 function sendReply(){
- const value=document.getElementById('reply').value.trim();
-
- if(!value){
- document.getElementById('replyResult').innerText=
- 'Please write a message first 💌';
- return;
- }
-
- document.getElementById('replyResult').innerText=
- 'Your message has been written: '+value+' ❤️';
+const value=document.getElementById('reply').value.trim();
+if(!value){
+document.getElementById('replyResult').innerText='Please write a message first 💌';
+return;
 }
-
+document.getElementById('replyResult').innerText='Your message has been written: '+value+' ❤️';
+}
 </script>
 </body>
 </html>
