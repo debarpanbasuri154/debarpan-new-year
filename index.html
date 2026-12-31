@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -89,6 +88,43 @@ textarea{
 #replyResult{color:#f4c4dc;margin-top:12px}
 footer{font-size:11px;color:#ad8da9;margin-top:25px}
 #sparkles{position:fixed;inset:0;pointer-events:none;z-index:4}
+
+/* NEW PAGE 3: AUTOMATIC LOVE SLIDESHOW */
+#page3{gap:10px}
+.love-stage{
+ width:min(88vw,360px);height:390px;position:relative;
+ overflow:hidden;border:1px solid #d9a7c7;border-radius:24px;
+ background:linear-gradient(160deg,#28112e,#100b20);
+ box-shadow:0 0 35px #d64e9b35;
+}
+.love-slide{
+ position:absolute;inset:0;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:12px;padding:20px;
+ opacity:0;transform:translateX(35px) scale(.97);
+ transition:opacity 1s ease,transform 1s ease;
+}
+.love-slide.show{opacity:1;transform:translateX(0) scale(1)}
+.love-art{
+ width:100%;height:255px;display:flex;align-items:center;
+ justify-content:center;position:relative;overflow:hidden;
+ border-radius:18px;
+ background:radial-gradient(ellipse at 50% 65%,#77345d,#21112f 65%,#100b20);
+}
+.love-art .big{font-size:94px;filter:drop-shadow(0 0 18px #ff9dcc)}
+.love-art .small-heart{position:absolute;font-size:26px;animation:heartDrift 3s ease-in-out infinite}
+.love-art .h1{left:15%;top:18%}.love-art .h2{right:14%;top:28%;animation-delay:1s}
+@keyframes heartDrift{50%{transform:translateY(-18px) rotate(12deg);opacity:.65}}
+.love-caption{font-size:14px;letter-spacing:1px;color:#f5c6df}
+.love-dots{display:flex;gap:7px;justify-content:center}
+.love-dots span{width:6px;height:6px;border-radius:50%;background:#76516f}
+.love-dots span.on{background:#f5b8d9;box-shadow:0 0 9px #ff8fc9}
+.boat-art{background:linear-gradient(#241334 0%,#61345d 55%,#17132c 56%,#101020 100%)}
+.boat-art:after{content:"";position:absolute;bottom:34px;width:75%;height:3px;border-radius:50%;background:#e7a8ce;box-shadow:0 0 20px #f5a9d5}
+.boat-art .big{font-size:86px;z-index:1;margin-top:30px}
+.boat-art .moon{position:absolute;right:35px;top:25px;font-size:38px}
+.boat-art .water{position:absolute;bottom:13px;color:#e9b6d5;letter-spacing:9px}
+.flower-art{background:radial-gradient(ellipse,#74365c,#24112e 70%)}
+.stars-art{background:radial-gradient(ellipse at center,#5c2c62,#140d25 72%)}
 </style>
 </head>
 
@@ -96,7 +132,7 @@ footer{font-size:11px;color:#ad8da9;margin-top:25px}
 
 <canvas id="sparkles"></canvas>
 
-<!-- PAGE 1: HEART GAME -->
+<!-- PAGE 1: HEART GAME (UNCHANGED) -->
 <section class="page active" id="page1">
 <div class="sub">A LITTLE MAGIC IS WAITING</div>
 <h1>Create the Heart ❤️</h1>
@@ -111,7 +147,7 @@ and complete the heart to unlock the magic.
 <button onclick="resetHeart()">↻ START AGAIN</button>
 </section>
 
-<!-- PAGE 2: LANTERN -->
+<!-- PAGE 2: LANTERN (UNCHANGED) -->
 <section class="page" id="page2">
 <div class="sub">YOUR WISH IS WAITING</div>
 <h1>A Little Magic...</h1>
@@ -124,8 +160,49 @@ Touch the lantern and let it fly.
 <p>Let your wishes reach the stars.</p>
 </section>
 
-<!-- PAGE 3: MAIN WISH -->
+<!-- PAGE 3: AUTOMATIC LOVE SLIDESHOW -->
 <section class="page" id="page3">
+<div class="sub">A LITTLE MOMENT FOR THE HEART</div>
+<h1>Little Love Story 💗</h1>
+<p>Some moments are best felt, not explained.</p>
+<div class="love-stage">
+  <div class="love-slide show">
+    <div class="love-art boat-art">
+      <span class="moon">🌙</span>
+      <span class="big">🛶</span>
+      <span class="water">﹏ ﹏ ﹏</span>
+      <span class="small-heart h1">💗</span><span class="small-heart h2">♡</span>
+    </div>
+    <div class="love-caption">A quiet ride beneath the stars</div>
+  </div>
+  <div class="love-slide">
+    <div class="love-art">
+      <span class="big">💑</span>
+      <span class="small-heart h1">💞</span><span class="small-heart h2">♡</span>
+    </div>
+    <div class="love-caption">Two hearts, one beautiful moment</div>
+  </div>
+  <div class="love-slide">
+    <div class="love-art flower-art">
+      <span class="big">🌹</span>
+      <span class="small-heart h1">💗</span><span class="small-heart h2">✨</span>
+    </div>
+    <div class="love-caption">A little flower, a little happiness</div>
+  </div>
+  <div class="love-slide">
+    <div class="love-art stars-art">
+      <span class="big">💖</span>
+      <span class="small-heart h1">✨</span><span class="small-heart h2">💫</span>
+    </div>
+    <div class="love-caption">A wish written among the stars</div>
+  </div>
+</div>
+<div class="love-dots"><span class="on"></span><span></span><span></span><span></span></div>
+<p style="font-size:12px">A little magic, moving on its own ✨</p>
+</section>
+
+<!-- PAGE 4: MAIN WISH (ORIGINAL PAGE, ONLY RENumbered) -->
+<section class="page" id="page4">
 <div class="sub">A NEW CHAPTER BEGINS</div>
 <h1>Happy New Year<br>2027 ✨</h1>
 
@@ -224,7 +301,7 @@ function showPage(n){
  window.scrollTo(0,0);
 }
 
-// HEART DOT GAME
+// HEART DOT GAME (UNCHANGED)
 const canvas=document.getElementById('heartCanvas');
 const c=canvas.getContext('2d');
 let dots=[],current=0,drawing=false,last=null;
@@ -328,7 +405,33 @@ function launch(){
  document.getElementById('lanternText').innerText=
  'Your wishes are flying to the stars...';
 
- setTimeout(()=>showPage(3),2300);
+ setTimeout(()=>{
+   showPage(3);
+   startLoveSlideshow();
+ },2300);
+}
+
+// AUTOMATIC LOVE SLIDESHOW
+let loveTimer=null;
+function startLoveSlideshow(){
+ const slides=[...document.querySelectorAll('.love-slide')];
+ const dots=[...document.querySelectorAll('.love-dots span')];
+ let index=0;
+ slides.forEach((s,i)=>s.classList.toggle('show',i===0));
+ dots.forEach((d,i)=>d.classList.toggle('on',i===0));
+ if(loveTimer)clearInterval(loveTimer);
+ loveTimer=setInterval(()=>{
+   slides[index].classList.remove('show');
+   index++;
+   if(index>=slides.length){
+     clearInterval(loveTimer);
+     loveTimer=null;
+     setTimeout(()=>showPage(4),900);
+     return;
+   }
+   slides[index].classList.add('show');
+   dots.forEach((d,i)=>d.classList.toggle('on',i===index));
+ },2600);
 }
 
 // KESARIYA MUSIC PLAYER
